@@ -2,6 +2,11 @@
 
 [ext_resource type="Material" uid="uid://bl2gsia041a8u" path="res://materials/texture_04_black.tres" id="1_5ms4e"]
 [ext_resource type="PackedScene" uid="uid://d00jwnqim611y" path="res://Scenes/Player.tscn" id="1_bhm8u"]
+[ext_resource type="PackedScene" uid="uid://dtlfndcp6d41h" path="res://Scenes/Item.tscn" id="3_shgkq"]
+[ext_resource type="Script" uid="uid://dbt7tptkh6n1c" path="res://Scripts/order_board.gd" id="4_sa0i8"]
+[ext_resource type="Script" uid="uid://djce2mp45nh35" path="res://Scripts/deposit_area.gd" id="5_rdb2v"]
+[ext_resource type="Script" uid="uid://b6cw3xrpcjfh1" path="res://Scripts/carry_controller.gd" id="6_43uqb"]
+[ext_resource type="Script" uid="uid://ubfo3jscr7ms" path="res://Scripts/order_hud.gd" id="7_rdb2v"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5ms4e"]
 size = Vector3(50, 1, 50)
@@ -12,6 +17,9 @@ size = Vector3(50, 1, 50)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dewec"]
 
 [sub_resource type="Environment" id="Environment_5ms4e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5q7gb"]
+size = Vector3(1.5, 4, 1.5)
 
 [node name="TestLevel" type="Node3D" unique_id=1512207]
 
@@ -33,3 +41,41 @@ environment = SubResource("Environment_5ms4e")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=439609992]
 transform = Transform3D(1, 0, 0, 0, 0.15059474, 0.9885956, 0, -0.9885956, 0.15059474, 0, 14.42387, 0)
+
+[node name="Item" parent="." unique_id=112442440 instance=ExtResource("3_shgkq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26418734, 0.9230925, 4.860247)
+
+[node name="Item2" parent="." unique_id=589819874 instance=ExtResource("3_shgkq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.80083394, 0)
+item_id = &"pee"
+
+[node name="Item3" parent="." unique_id=148676486 instance=ExtResource("3_shgkq")]
+transform = Transform3D(1, 0, 0, 0, 0.9999903, 0.00441326, 0, -0.00441326, 0.9999903, 0, 2.1923718, 3.812644)
+
+[node name="OrderBoard" type="Node" parent="." unique_id=115350169]
+script = ExtResource("4_sa0i8")
+required_items = Array[StringName]([&"poop", &"poop", &"pee"])
+
+[node name="DepositArea" type="Area3D" parent="." unique_id=251299033 node_paths=PackedStringArray("board")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44749165, -3)
+collision_mask = 9
+script = ExtResource("5_rdb2v")
+board = NodePath("../OrderBoard")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DepositArea" unique_id=568321885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8236985, -0.7160001)
+shape = SubResource("BoxShape3D_5q7gb")
+
+[node name="CarryController" type="Node" parent="." unique_id=1474097735 node_paths=PackedStringArray("player")]
+script = ExtResource("6_43uqb")
+player = NodePath("../Player")
+reach = 1.2
+hold_offset = Vector3(0, 1.4, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2098190991]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=990755264 node_paths=PackedStringArray("board")]
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("7_rdb2v")
+board = NodePath("../../OrderBoard")

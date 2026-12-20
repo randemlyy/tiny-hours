@@ -10,6 +10,7 @@
 
 [node name="Player" type="RigidBody3D" unique_id=1556103016 node_paths=PackedStringArray("inputC", "movementC", "pivotP", "pivotY")]
 axis_lock_angular_x = true
+axis_lock_angular_y = true
 axis_lock_angular_z = true
 can_sleep = false
 continuous_cd = true
