@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://d00jwnqim611y"]
+
+[ext_resource type="Script" uid="uid://ci07m2f102gl3" path="res://Scripts/player.gd" id="1_gntrk"]
+[ext_resource type="Script" uid="uid://r6prdgmurdwj" path="res://Scripts/InputComponent.gd" id="2_dewec"]
+[ext_resource type="Script" uid="uid://bsg6klq7mesmw" path="res://Scripts/MovementComponent.gd" id="3_5ixxa"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qf184"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_52ee3"]
+
+[node name="Player" type="RigidBody3D" unique_id=1556103016 node_paths=PackedStringArray("inputC", "movementC")]
+axis_lock_angular_x = true
+axis_lock_angular_z = true
+continuous_cd = true
+script = ExtResource("1_gntrk")
+inputC = NodePath("Components/InputComponent")
+movementC = NodePath("Components/MovementComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1557302963]
+shape = SubResource("CapsuleShape3D_qf184")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=208367645]
+mesh = SubResource("CapsuleMesh_52ee3")
+
+[node name="Components" type="Node" parent="." unique_id=11256448]
+
+[node name="InputComponent" type="Node" parent="Components" unique_id=1315956550]
+script = ExtResource("2_dewec")
+metadata/_custom_type_script = "uid://r6prdgmurdwj"
+
+[node name="MovementComponent" type="Node" parent="Components" unique_id=911657530 node_paths=PackedStringArray("groundRay")]
+script = ExtResource("3_5ixxa")
+groundRay = NodePath("../../GroundRay")
+metadata/_custom_type_script = "uid://bsg6klq7mesmw"
+
+[node name="GroundRay" type="RayCast3D" parent="." unique_id=754382715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27047855, 0)

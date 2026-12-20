@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://c3cocscrnle6e"]
+
+[ext_resource type="PackedScene" uid="uid://d00jwnqim611y" path="res://Scenes/Player.tscn" id="1_bhm8u"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5ms4e"]
+size = Vector3(50, 1, 50)
+
+[sub_resource type="BoxMesh" id="BoxMesh_shgkq"]
+size = Vector3(50, 1, 50)
+
+[sub_resource type="Environment" id="Environment_5ms4e"]
+
+[node name="TestLevel" type="Node3D" unique_id=1512207]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2073342061]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=636254819]
+shape = SubResource("BoxShape3D_5ms4e")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1360330138]
+mesh = SubResource("BoxMesh_shgkq")
+
+[node name="Player" parent="." unique_id=1556103016 instance=ExtResource("1_bhm8u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.8746643, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=905408469]
+transform = Transform3D(1, 0, 0, 0, 0.88973325, 0.4564808, 0, -0.4564808, 0.88973325, 0, 10.1993885, 22.019482)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=449528731]
+environment = SubResource("Environment_5ms4e")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=439609992]
+transform = Transform3D(1, 0, 0, 0, 0.15059474, 0.9885956, 0, -0.9885956, 0.15059474, 0, 14.42387, 0)
