@@ -8,13 +8,17 @@
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_52ee3"]
 
-[node name="Player" type="RigidBody3D" unique_id=1556103016 node_paths=PackedStringArray("inputC", "movementC")]
+[node name="Player" type="RigidBody3D" unique_id=1556103016 node_paths=PackedStringArray("inputC", "movementC", "pivotP", "pivotY")]
 axis_lock_angular_x = true
 axis_lock_angular_z = true
+can_sleep = false
 continuous_cd = true
 script = ExtResource("1_gntrk")
 inputC = NodePath("Components/InputComponent")
 movementC = NodePath("Components/MovementComponent")
+sens = 0.4
+pivotP = NodePath("YawPivot/PitchPivot")
+pivotY = NodePath("YawPivot")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1557302963]
 shape = SubResource("CapsuleShape3D_qf184")
@@ -28,10 +32,23 @@ mesh = SubResource("CapsuleMesh_52ee3")
 script = ExtResource("2_dewec")
 metadata/_custom_type_script = "uid://r6prdgmurdwj"
 
-[node name="MovementComponent" type="Node" parent="Components" unique_id=911657530 node_paths=PackedStringArray("groundRay")]
+[node name="MovementComponent" type="Node" parent="Components" unique_id=911657530 node_paths=PackedStringArray("groundRay", "pivot")]
 script = ExtResource("3_5ixxa")
 groundRay = NodePath("../../GroundRay")
+pivot = NodePath("../../YawPivot")
 metadata/_custom_type_script = "uid://bsg6klq7mesmw"
 
 [node name="GroundRay" type="RayCast3D" parent="." unique_id=754382715]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27047855, 0)
+
+[node name="YawPivot" type="Node3D" parent="." unique_id=514592378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58262986, 0)
+
+[node name="PitchPivot" type="Node3D" parent="YawPivot" unique_id=469973897]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="YawPivot/PitchPivot" unique_id=1366902632]
+spring_length = 5.0
+margin = 0.5
+
+[node name="Camera3D" type="Camera3D" parent="YawPivot/PitchPivot/SpringArm3D" unique_id=267041951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)

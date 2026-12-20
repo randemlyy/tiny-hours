@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c3cocscrnle6e"]
 
+[ext_resource type="Material" uid="uid://bl2gsia041a8u" path="res://materials/texture_04_black.tres" id="1_5ms4e"]
 [ext_resource type="PackedScene" uid="uid://d00jwnqim611y" path="res://Scenes/Player.tscn" id="1_bhm8u"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5ms4e"]
@@ -7,6 +8,8 @@ size = Vector3(50, 1, 50)
 
 [sub_resource type="BoxMesh" id="BoxMesh_shgkq"]
 size = Vector3(50, 1, 50)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dewec"]
 
 [sub_resource type="Environment" id="Environment_5ms4e"]
 
@@ -18,13 +21,12 @@ size = Vector3(50, 1, 50)
 shape = SubResource("BoxShape3D_5ms4e")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1360330138]
+material_override = ExtResource("1_5ms4e")
 mesh = SubResource("BoxMesh_shgkq")
+surface_material_override/0 = SubResource("StandardMaterial3D_dewec")
 
 [node name="Player" parent="." unique_id=1556103016 instance=ExtResource("1_bhm8u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.8746643, 0)
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=905408469]
-transform = Transform3D(1, 0, 0, 0, 0.88973325, 0.4564808, 0, -0.4564808, 0.88973325, 0, 10.1993885, 22.019482)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=449528731]
 environment = SubResource("Environment_5ms4e")
